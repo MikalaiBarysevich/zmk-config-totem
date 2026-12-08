@@ -13,7 +13,7 @@ include:
   # USB-консоль. Мощность передатчика понижена в totem_dongle.conf.
   - board: seeeduino_xiao_ble
     shield: totem_dongle
-    cmake-args: -DCONFIG_TOTEM_REGOUT0_3V3=n
+    cmake-args: -DCONFIG_TOTEM_REGOUT0_3V3=n -DCONFIG_TOTEM_USB_NOVBUS=y
     artifact-name: dongle-genuine
 
   # Левая половина - периферия. Роль снимается явно: Kconfig.defconfig шилда
