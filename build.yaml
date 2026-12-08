@@ -1,29 +1,36 @@
+# Прошивки под настоящие Seeed XIAO nRF52840, схема с донглом.
+#
+# Донгл - центральный узел, воткнут в компьютер по USB. Обе половины -
+# периферия. Компьютер видит только донгл.
+#
+# CONFIG_TOTEM_REGOUT0_3V3=n в каждой сборке нарочно: модуль писал
+# UICR.REGOUT0 = 3.3 В и делался для клонов Super52840. Настоящему XIAO он
+# не нужен, а UICR стирается только полным стиранием через SWD.
 include:
-  # The dongle: split central, plugged into the host over USB. Kept building
-  # so it is ready when the replacement controller arrives, but NOT in use -
-  # the left half is the central for now. Flashing both would give the split
-  # two centrals.
+  # Донгл без ZMK Studio: USB остаётся простой клавиатурой, без
+  # последовательного порта. На форуме Seeed похожие ошибки Zephyr USB
+  # объясняют исчерпанием буферов USB-устройства и советуют убрать
+  # USB-консоль. Мощность передатчика понижена в totem_dongle.conf.
   - board: seeeduino_xiao_ble
     shield: totem_dongle
-    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_TOTEM_REGOUT0_3V3=n
+    artifact-name: dongle-genuine
 
-  # The left half is the central while there are only two working controllers.
-  # Kconfig.defconfig already defaults ZMK_SPLIT_ROLE_CENTRAL to y for this
-  # shield, so nothing has to be passed here; the dongle topology used to
-  # override it back to n. It carries Studio, since the central is the device
-  # the host talks to.
+  # Левая половина - периферия. Роль снимается явно: Kconfig.defconfig шилда
+  # по умолчанию делает её централом.
   - board: seeeduino_xiao_ble
     shield: totem_left
-    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_TOTEM_REGOUT0_3V3=n -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n
+    artifact-name: left-periph-genuine
 
-  # No cmake-args needed here: Kconfig.defconfig already turns ZMK_SPLIT on for
-  # this shield and only ever defaults ZMK_SPLIT_ROLE_CENTRAL to y for the left
-  # half and the dongle.
+  # Правая половина - периферия.
   - board: seeeduino_xiao_ble
     shield: totem_right
+    cmake-args: -DCONFIG_TOTEM_REGOUT0_3V3=n
+    artifact-name: right-periph-genuine
 
-  # Flash this to every device before changing which one is the central.
-  # A peripheral that still holds a bond advertises directed at that old
-  # address only, so a new central never sees it at all.
+  # Стереть настройки.
   - board: seeeduino_xiao_ble
     shield: settings_reset
+    cmake-args: -DCONFIG_TOTEM_REGOUT0_3V3=n
+    artifact-name: settings-reset-genuine
