@@ -11,3 +11,19 @@ config TOTEM_REGOUT0_3V3
 	  undone by a full erase over SWD. Written once, then a reset.
 	  On every boot the onboard LED shows the value for 0.5 s:
 	  green = 3.3 V, red = anything else.
+
+config TOTEM_USB_NOVBUS
+	bool "Stop listening for USB VBUS removal after boot"
+	depends on SOC_NRF52840
+	default n
+	help
+	  The nRF USB driver detaches the peripheral when the POWER block
+	  reports VBUS removed, and reattaches only on a fresh VBUS-present
+	  event. A spurious removal therefore kills USB until the cable is
+	  replugged - the symptom seen on the dongle, which enumerates and
+	  then vanishes a second later while the board keeps running.
+
+	  This disables handling of USB power events a few seconds after boot,
+	  once enumeration has already happened, so a false removal can no
+	  longer detach anything. Only ever enable this on a device that stays
+	  plugged in for good: unplugging the cable will no longer be noticed.
