@@ -79,34 +79,6 @@
 &gresc { keep-mods = <(MOD_LSFT|MOD_RSFT)>; };
 
 / {
-    // Переключение между компьютерами одним нажатием: макрос выбирает
-    // профиль и сразу переводит выход на Bluetooth. Без этого &bt BT_SEL
-    // меняет только невидимую привязку - пока активен USB, печать остаётся
-    // на проводе. Печать по проводу на этот компьютер - отдельная клавиша
-    // &out OUT_USB.
-    macros {
-        bt_ble_1: bt_ble_1 {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&bt BT_SEL 1 &out OUT_BLE>;
-        };
-        bt_ble_2: bt_ble_2 {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&bt BT_SEL 2 &out OUT_BLE>;
-        };
-        bt_ble_3: bt_ble_3 {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&bt BT_SEL 3 &out OUT_BLE>;
-        };
-        bt_ble_4: bt_ble_4 {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&bt BT_SEL 4 &out OUT_BLE>;
-        };
-    };
-
     combos {
         compatible = "zmk,combos";
 
@@ -195,7 +167,7 @@
             bindings = <
             &kp F1        &kp F2        &kp F3        &kp F4        &kp F5          &kp F6          &kp F7          &kp F8        &kp F9           &kp F10
             &out OUT_TOG  &kp F11       &kp F12       &to 2         &to 0           &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_UP  &mmv MOVE_RIGHT  &mkp MB1
-&bt BT_CLR  &out OUT_USB   &bt_ble_1  &bt_ble_2  &bt_ble_3  &bt_ble_4    &msc SCRL_LEFT  &msc SCRL_DOWN  &msc SCRL_UP  &msc SCRL_RIGHT  &mkp MB2  &mkp MB3
+&bt BT_CLR  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4    &msc SCRL_LEFT  &msc SCRL_DOWN  &msc SCRL_UP  &msc SCRL_RIGHT  &mkp MB2  &mkp MB3
                                         &none         &trans        &none           &none           &trans          &none
             >;
         };
