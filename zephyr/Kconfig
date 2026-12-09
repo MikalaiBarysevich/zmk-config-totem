@@ -11,3 +11,16 @@ config TOTEM_REGOUT0_3V3
 	  undone by a full erase over SWD. Written once, then a reset.
 	  On every boot the onboard LED shows the value for 0.5 s:
 	  green = 3.3 V, red = anything else.
+
+config TOTEM_DCDC_HV
+	bool "Run REG0 (VDDH -> VDD) as DCDC"
+	depends on SOC_NRF52840
+	select SOC_DCDC_NRF52X_HV
+	default n
+	help
+	  REG0 (the regulator that makes VDD out of VDDH) runs as an LDO
+	  unless the SoC is told otherwise. Zephyr's xiao_ble board never
+	  enables the DCDC, and SOC_DCDC_NRF52X_HV has no prompt, so it
+	  cannot be set from a .conf file - this symbol exists purely to
+	  select it. Needs the inductor fitted between DCCH and VDDH; without
+	  it the board does not start, which is why it is a separate build.
