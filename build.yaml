@@ -1,36 +1,11 @@
-# Прошивки под настоящие Seeed XIAO nRF52840, схема с донглом.
-#
-# Донгл - центральный узел, воткнут в компьютер по USB. Обе половины -
-# периферия. Компьютер видит только донгл.
-#
-# CONFIG_TOTEM_REGOUT0_3V3=n в каждой сборке нарочно: модуль писал
-# UICR.REGOUT0 = 3.3 В и делался для клонов Super52840. Настоящему XIAO он
-# не нужен, а UICR стирается только полным стиранием через SWD.
+# ДИАГНОСТИЧЕСКАЯ ветка: только половины, сон через 1 минуту вместо 5 часов.
+# Цель - успеть измерить ток в глубоком сне, не ожидая пять часов.
 include:
-  # Донгл без ZMK Studio: USB остаётся простой клавиатурой, без
-  # последовательного порта. На форуме Seeed похожие ошибки Zephyr USB
-  # объясняют исчерпанием буферов USB-устройства и советуют убрать
-  # USB-консоль. Мощность передатчика понижена в totem_dongle.conf.
-  - board: seeeduino_xiao_ble
-    shield: totem_dongle
-    cmake-args: -DCONFIG_TOTEM_REGOUT0_3V3=n
-    artifact-name: dongle-genuine
-
-  # Левая половина - периферия. Роль снимается явно: Kconfig.defconfig шилда
-  # по умолчанию делает её централом.
-  - board: seeeduino_xiao_ble
-    shield: totem_left
-    cmake-args: -DCONFIG_TOTEM_REGOUT0_3V3=n -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n
-    artifact-name: left-periph-genuine
-
-  # Правая половина - периферия.
   - board: seeeduino_xiao_ble
     shield: totem_right
     cmake-args: -DCONFIG_TOTEM_REGOUT0_3V3=n
-    artifact-name: right-periph-genuine
-
-  # Стереть настройки.
+    artifact-name: right-sleep1m
   - board: seeeduino_xiao_ble
-    shield: settings_reset
-    cmake-args: -DCONFIG_TOTEM_REGOUT0_3V3=n
-    artifact-name: settings-reset-genuine
+    shield: totem_left
+    cmake-args: -DCONFIG_TOTEM_REGOUT0_3V3=n -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n
+    artifact-name: left-sleep1m
