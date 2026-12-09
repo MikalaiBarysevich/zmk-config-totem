@@ -34,3 +34,4 @@ include:
     shield: settings_reset
     cmake-args: -DCONFIG_TOTEM_REGOUT0_3V3=n
     artifact-name: settings-reset-genuine
+
