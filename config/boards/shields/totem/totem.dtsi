@@ -134,23 +134,3 @@
     jedec-id = [85 60 15];
     size = <16777216>;
 };
-
-/*
- * USB CDC ACM console for the left-diag build (CONFIG_ZMK_USB_LOGGING). The
- * ZMK fork's seeeduino_xiao_ble board keeps zephyr,console on uart0 and never
- * defines a CDC ACM UART, so USB logging has nowhere to write otherwise. With
- * CONFIG_USB_CDC_ACM=n the node is inert and normal builds keep their console
- * disabled, as before.
- */
-&usbd {
-    usb_cdc_acm_uart: cdc-acm-uart {
-        compatible = "zephyr,cdc-acm-uart";
-    };
-};
-
-/ {
-    chosen {
-        zephyr,console = &usb_cdc_acm_uart;
-        zephyr,shell-uart = &usb_cdc_acm_uart;
-    };
-};
