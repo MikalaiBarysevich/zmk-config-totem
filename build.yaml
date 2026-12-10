@@ -33,7 +33,7 @@ include:
   # interval/latency у сплит-связи. В обычные прошивки не попадает.
   - board: seeeduino_xiao_ble
     shield: totem_left
-    cmake-args: -DCONFIG_TOTEM_REGOUT0_3V3=n -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n -DCONFIG_ZMK_USB_LOGGING=y
+    cmake-args: -DCONFIG_TOTEM_REGOUT0_3V3=n -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n -DCONFIG_ZMK_USB_LOGGING=y -DCONFIG_SERIAL=y -DCONFIG_CONSOLE=y -DCONFIG_UART_CONSOLE=y -DCONFIG_UART_INTERRUPT_DRIVEN=y -DCONFIG_USB_CDC_ACM=y -DCONFIG_USB_UART_CONSOLE=y
     artifact-name: left-diag
 
   # Стереть настройки.
