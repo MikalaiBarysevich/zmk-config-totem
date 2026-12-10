@@ -28,6 +28,14 @@ include:
     cmake-args: -DCONFIG_TOTEM_REGOUT0_3V3=n
     artifact-name: right-periph-genuine
 
+  # Диагностика левой половины: лог по USB (CDC ACM). Нужен, чтобы увидеть,
+  # прошёл ли probe QSPI-флеша, выполнился ли его suspend и какие реально
+  # interval/latency у сплит-связи. В обычные прошивки не попадает.
+  - board: seeeduino_xiao_ble
+    shield: totem_left
+    cmake-args: -DCONFIG_TOTEM_REGOUT0_3V3=n -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n -DCONFIG_ZMK_USB_LOGGING=y
+    artifact-name: left-diag
+
   # Стереть настройки.
   - board: seeeduino_xiao_ble
     shield: settings_reset
