@@ -7,10 +7,9 @@
 # UICR.REGOUT0 = 3.3 В и делался для клонов Super52840. Настоящему XIAO он
 # не нужен, а UICR стирается только полным стиранием через SWD.
 include:
-  # Донгл без ZMK Studio: USB остаётся простой клавиатурой, без
-  # последовательного порта. На форуме Seeed похожие ошибки Zephyr USB
-  # объясняют исчерпанием буферов USB-устройства и советуют убрать
-  # USB-консоль. Мощность передатчика понижена в totem_dongle.conf.
+  # Донгл - централь: на нём keymap, ZMK Studio и +8 dBm (он на USB-питании).
+  # Половины - периферия на 0 dBm; их мощность задана в totem_left/right.conf.
+  # USB-консоль на донгле выключена, чтобы не занимать буферы USB-устройства.
   - board: seeeduino_xiao_ble
     shield: totem_dongle
     cmake-args: -DCONFIG_TOTEM_REGOUT0_3V3=n
