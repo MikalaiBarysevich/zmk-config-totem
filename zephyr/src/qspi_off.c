@@ -18,7 +18,14 @@
 
 LOG_MODULE_REGISTER(totem_qspi_off, LOG_LEVEL_INF);
 
-#define QSPI_FLASH_NODE DT_NODELABEL(p25q16h)
+/*
+ * The ZMK board DTS declares the flash as gd25q16 and the nrf_qspi_nor driver
+ * only instantiates instance 0, i.e. that first node. The separate p25q16h
+ * node that ZMK's board overlay adds has no driver behind it, so it cannot be
+ * used here; totem.dtsi instead corrects gd25q16's JEDEC id and size to match
+ * the P25Q16H that genuine XIAO boards actually carry.
+ */
+#define QSPI_FLASH_NODE DT_NODELABEL(gd25q16)
 
 static int totem_qspi_off_init(void)
 {
