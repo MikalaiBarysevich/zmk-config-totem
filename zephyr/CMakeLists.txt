@@ -1,11 +1,4 @@
-if(CONFIG_TOTEM_REGOUT0_3V3 OR CONFIG_TOTEM_QSPI_OFF)
-  zephyr_library()
-endif()
-
 if(CONFIG_TOTEM_REGOUT0_3V3)
+  zephyr_library()
   zephyr_library_sources(src/regout0.c)
-endif()
-
-if(CONFIG_TOTEM_QSPI_OFF)
-  zephyr_library_sources(src/qspi_off.c)
 endif()

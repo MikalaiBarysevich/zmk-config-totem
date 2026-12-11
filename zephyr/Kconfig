@@ -11,21 +11,3 @@ config TOTEM_REGOUT0_3V3
 	  undone by a full erase over SWD. Written once, then a reset.
 	  On every boot the onboard LED shows the value for 0.5 s:
 	  green = 3.3 V, red = anything else.
-
-config TOTEM_QSPI_OFF
-	bool "Put the unused QSPI flash into deep power-down at boot"
-	depends on NORDIC_QSPI_NOR
-	depends on PM_DEVICE
-	default n
-	help
-	  The XIAO BLE carries a P25Q16H QSPI flash that nothing in this
-	  keyboard uses: zephyr,flash, zephyr,code-partition and the NVS
-	  storage_partition all live on internal flash0. ZMK's idle state
-	  (unlike deep sleep) does not suspend devices, so the flash is left
-	  out of deep power-down and the QSPI pins stay in their default
-	  state until the half enters System OFF.
-
-	  Suspend the flash once, after the driver has probed it: this sends
-	  the DPD command, deinitializes the QSPI peripheral and applies the
-	  pinctrl sleep state. Deep sleep does the same thing, and the halves
-	  measure 13 uA there, so this is the state to stay in.
