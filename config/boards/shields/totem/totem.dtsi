@@ -120,3 +120,17 @@
             ;
     };
 };
+
+/*
+ * The ZMK board DTS describes the QSPI flash as a GD25Q16 (JEDEC c8 40 15,
+ * 2 Mbit), while genuine XIAO nRF52840 boards carry a Puya P25Q16H
+ * (85 60 15, 16 Mbit). ZMK's board overlay adds a second p25q16h node at the
+ * same address, but nrf_qspi_nor only instantiates instance 0 - the first
+ * node, i.e. this gd25q16 one - so the p25q16h node has no driver and the
+ * JEDEC check failed against the real chip. Match the real chip here; the
+ * flash is unused otherwise.
+ */
+&gd25q16 {
+    jedec-id = [85 60 15];
+    size = <16777216>;
+};
