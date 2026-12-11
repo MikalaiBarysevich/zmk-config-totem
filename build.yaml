@@ -29,18 +29,6 @@ include:
     cmake-args: -DCONFIG_TOTEM_REGOUT0_3V3=n
     artifact-name: right-periph-genuine
 
-  # Тест: deep sleep через 1 минуту вместо 15. Отдельные артефакты, обычные
-  # left-periph/right-periph не трогаем.
-  - board: seeeduino_xiao_ble
-    shield: totem_left
-    cmake-args: -DCONFIG_TOTEM_REGOUT0_3V3=n -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n -DCONFIG_ZMK_IDLE_SLEEP_TIMEOUT=60000
-    artifact-name: left-sleep1m
-
-  - board: seeeduino_xiao_ble
-    shield: totem_right
-    cmake-args: -DCONFIG_TOTEM_REGOUT0_3V3=n -DCONFIG_ZMK_IDLE_SLEEP_TIMEOUT=60000
-    artifact-name: right-sleep1m
-
   # Стереть настройки.
   - board: seeeduino_xiao_ble
     shield: settings_reset
