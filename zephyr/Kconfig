@@ -47,3 +47,8 @@ config TOTEM_USB_BATTERY_HEARTBEAT_SEC
 	default 60
 
 endif
+
+config TOTEM_SPLIT_SLEEP_NOTICE
+	bool "Announce split peripheral deep sleep to the TOTEM dongle"
+	depends on ZMK_SPLIT_BLE && !ZMK_SPLIT_ROLE_CENTRAL && ZMK_SLEEP
+	select BT_GATT_CLIENT

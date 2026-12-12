@@ -19,13 +19,13 @@ include:
   # по умолчанию делает её централом.
   - board: seeeduino_xiao_ble
     shield: totem_left
-    cmake-args: -DCONFIG_TOTEM_REGOUT0_3V3=n -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n
+    cmake-args: -DCONFIG_TOTEM_REGOUT0_3V3=n -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n -DCONFIG_TOTEM_SPLIT_SLEEP_NOTICE=y
     artifact-name: left-periph-genuine
 
   # Правая половина - периферия.
   - board: seeeduino_xiao_ble
     shield: totem_right
-    cmake-args: -DCONFIG_TOTEM_REGOUT0_3V3=n
+    cmake-args: -DCONFIG_TOTEM_REGOUT0_3V3=n -DCONFIG_TOTEM_SPLIT_SLEEP_NOTICE=y
     artifact-name: right-periph-genuine
 
   # Стереть настройки.
