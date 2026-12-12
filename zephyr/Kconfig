@@ -29,3 +29,21 @@ config TOTEM_QSPI_OFF
 	  the DPD command, deinitializes the QSPI peripheral and applies the
 	  pinctrl sleep state. Deep sleep does the same thing, and the halves
 	  measure 13 uA there, so this is the state to stay in.
+
+config TOTEM_USB_BATTERY_HID
+	bool "Expose split battery levels on a second USB HID interface"
+	depends on ZMK_SPLIT && ZMK_SPLIT_ROLE_CENTRAL && ZMK_USB
+	depends on ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING
+	select ZMK_LOW_PRIORITY_WORK_QUEUE
+
+if TOTEM_USB_BATTERY_HID
+
+config TOTEM_USB_BATTERY_SWAP_HALVES
+	bool "Swap left and right peripheral slots in USB battery reports"
+
+config TOTEM_USB_BATTERY_HEARTBEAT_SEC
+	int "USB battery heartbeat in seconds (0 disables)"
+	range 0 3600
+	default 60
+
+endif
