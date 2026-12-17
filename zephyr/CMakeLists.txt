@@ -31,9 +31,6 @@ endif()
 
 if(CONFIG_TOTEM_QSPI_OFF)
   zephyr_library_sources(src/qspi_off.c)
-  totem_patch_source("${ZEPHYR_BASE}" drivers/flash/nrf_qspi_nor.c
-    nrf-qspi-rdpd.patch drivers__flash)
-  target_include_directories(drivers__flash PRIVATE "${ZEPHYR_BASE}/drivers/flash")
 endif()
 
 if(CONFIG_TOTEM_USB_BATTERY_HID)

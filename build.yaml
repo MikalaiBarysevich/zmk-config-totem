@@ -10,26 +10,26 @@ include:
   # Донгл - централь: на нём keymap, ZMK Studio и +8 dBm (он на USB-питании).
   # Половины - периферия на 0 dBm; их мощность задана в totem_left/right.conf.
   # USB-консоль на донгле выключена, чтобы не занимать буферы USB-устройства.
-  - board: seeeduino_xiao_ble
+  - board: xiao_ble//zmk
     shield: totem_dongle
     cmake-args: -DCONFIG_TOTEM_REGOUT0_3V3=n
     artifact-name: dongle-genuine
 
   # Левая половина - периферия. Роль снимается явно: Kconfig.defconfig шилда
   # по умолчанию делает её централом.
-  - board: seeeduino_xiao_ble
+  - board: xiao_ble//zmk
     shield: totem_left
     cmake-args: -DCONFIG_TOTEM_REGOUT0_3V3=n -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n -DCONFIG_TOTEM_SPLIT_SLEEP_NOTICE=y
     artifact-name: left-periph-genuine
 
   # Правая половина - периферия.
-  - board: seeeduino_xiao_ble
+  - board: xiao_ble//zmk
     shield: totem_right
     cmake-args: -DCONFIG_TOTEM_REGOUT0_3V3=n -DCONFIG_TOTEM_SPLIT_SLEEP_NOTICE=y
     artifact-name: right-periph-genuine
 
   # Стереть настройки.
-  - board: seeeduino_xiao_ble
+  - board: xiao_ble//zmk
     shield: settings_reset
     cmake-args: -DCONFIG_TOTEM_REGOUT0_3V3=n
     artifact-name: settings-reset-genuine

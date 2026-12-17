@@ -16,15 +16,16 @@ TOTEM is a 38 key column-staggered split keyboard running [ZMK](https://zmk.dev/
 
 
 
-## HOW TO USE
+## Genuine XIAO nRF52840: dongle and two peripherals
 
-- fork this repo
-- `git clone` your repo, to create a local copy on your PC (you can use the [command line](https://www.atlassian.com/git/tutorials) or [github desktop](https://desktop.github.com/))
-- adjust the totem.keymap file (find all the keycodes on [the zmk docs pages](https://zmk.dev/docs/codes/))
-- `git push` your repo to your fork
-- on the GitHub page of your fork navigate to "Actions"
-- scroll down and unzip the `firmware.zip` archive that contains the latest firmware
-- connect the left half of the TOTEM to your PC, press reset twice
-- the keyboard should now appear as a mass storage device
-- drag'n'drop the `totem_left-seeeduino_xiao_ble-zmk.uf2` file from the archive onto the storage device
-- repeat this process with the right half and the `totem_right-seeeduino_xiao_ble-zmk.uf2` file.
+The `firmware` artifact contains `dongle-genuine.uf2`, `left-periph-genuine.uf2`
+and `right-periph-genuine.uf2`. Double-tap reset on each board and copy only
+its matching image. `settings-reset-genuine.uf2` erases settings and is not
+part of a normal update. The pre-migration tag is `totem-v0.3.0-usb3070`.
+
+The standalone [west manifest](config/west.yml) locks ZMK, Zephyr and all
+selected modules by commit. The [workflow](.github/workflows/build.yml) pins
+the toolchain image by digest and actions by commit. Use a separate west
+workspace: `zephyr/` in this repository is the TOTEM module, not the RTOS.
+When updating, review both upstream manifests, refresh the exact revisions
+and build all [four targets](build.yaml) before testing on hardware.

@@ -80,7 +80,7 @@ static uint8_t tx[2][DIAGNOSTIC_SIZE] __aligned(4);
 static uint8_t staging;
 static uint8_t next_report;
 
-/* Private slot lookup in ZMK v0.3.0. Use it on connect, when the slot exists;
+/* Private ZMK slot lookup. Use it on connect, when the slot exists;
  * on disconnect use our saved pointer, regardless of callback order.
  */
 extern int peripheral_slot_index_for_conn(struct bt_conn *conn);

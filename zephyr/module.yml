@@ -2,4 +2,4 @@ build:
   cmake: zephyr
   kconfig: zephyr/Kconfig
   settings:
-    module_ext_root: zephyr
+    board_root: .
