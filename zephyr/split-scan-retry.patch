@@ -12,7 +12,7 @@ diff --git a/src/split/bluetooth/central.c b/src/split/bluetooth/central.c
  static int start_scanning(void) {
      if (!is_enabled) {
          LOG_DBG("Not scanning, we're disabled");
-@@ -912,5 +916,10 @@
+@@ -912,6 +916,11 @@
      int err = bt_le_scan_start(BT_LE_SCAN_PASSIVE, split_central_device_found);
      if (err < 0) {
          LOG_ERR("Scanning failed to start (err %d)", err);
@@ -23,3 +23,12 @@ diff --git a/src/split/bluetooth/central.c b/src/split/bluetooth/central.c
 +        k_work_reschedule(&start_scanning_retry, K_SECONDS(1));
          return err;
      }
+
+@@ -1148,6 +1157,7 @@
+     bt_conn_cb_register(&conn_callbacks);
+
+ #if IS_ENABLED(CONFIG_SETTINGS)
++    settings_subsys_init(); /* This module links central.c before ble.c. */
+     settings_register(&ble_central_settings_handler);
+     return 0;
+ #else
