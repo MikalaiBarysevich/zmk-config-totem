@@ -38,6 +38,13 @@ if(CONFIG_TOTEM_USB_BATTERY_HID)
   zephyr_library_include_directories(${APPLICATION_SOURCE_DIR}/include)
 endif()
 
+if(CONFIG_ZMK_SPLIT_BLE AND CONFIG_ZMK_SPLIT_ROLE_CENTRAL)
+  # ZMK #3538 by Tadashi Kadowaki (MIT):
+  # Drop this once the pinned ZMK includes the upstream fix.
+  totem_patch_source("${APPLICATION_SOURCE_DIR}" src/split/bluetooth/central.c
+    split-scan-retry.patch app)
+endif()
+
 if(CONFIG_TOTEM_SPLIT_SLEEP_NOTICE)
   target_sources(app PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/split_sleep.c)
   target_include_directories(app PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
